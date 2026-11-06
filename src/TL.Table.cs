@@ -6,7 +6,7 @@ namespace TL
 {
 	public static partial class Layer
 	{
-		public const int Version = 232;					// fetched 10/21/2026 05:43:21
+		public const int Version = 233;					// fetched 11/06/2026 15:03:01
 		internal const int SecretChats = 144;
 		internal const int MTProto2 = 73;
 		internal const uint VectorCtor = 0x1CB5C415;
@@ -108,6 +108,8 @@ namespace TL
 			[0xC4103386] = typeof(InputMediaPaidMedia),
 			[0x9FC55FDE] = typeof(InputMediaTodo),
 			[0xF3A9244A] = typeof(InputMediaStakeDice),
+			[0x44F6C04E] = typeof(InputMediaWidget),
+			[0x7C855CB5] = typeof(InputMediaWidgetId),
 			[0x1CA48F57] = null,//InputChatPhotoEmpty
 			[0xBDCDAEC0] = typeof(InputChatUploadedPhoto),
 			[0x8953AD37] = typeof(InputChatPhoto),
@@ -177,6 +179,7 @@ namespace TL
 			[0xA8852491] = typeof(MessageMediaPaidMedia),
 			[0x8A53B014] = typeof(MessageMediaToDo),
 			[0xCA5CAB89] = typeof(MessageMediaVideoStream),
+			[0x2238F214] = typeof(MessageMediaWidget),
 			[0xB6AEF7B0] = null,//MessageActionEmpty
 			[0xBD47CBAD] = typeof(MessageActionChatCreate),
 			[0xB5A1CE5A] = typeof(MessageActionChatEditTitle),
@@ -487,6 +490,12 @@ namespace TL
 			[0xA8AE1CAC] = typeof(UpdateWalletGaslessInfo),
 			[0x50A38E0E] = typeof(UpdateWalletTonConnectSession),
 			[0xD1EE8199] = typeof(UpdateWalletTonConnectPendingDisconnect),
+			[0x2366665C] = typeof(UpdateEditForumTopic),
+			[0xB373FE68] = typeof(UpdateBotWidgetQuery),
+			[0xA5F07E08] = typeof(UpdateInlineBotWidgetQuery),
+			[0xFA89BEF7] = typeof(UpdateBotWidgetCopyQuery),
+			[0xBBB078DD] = typeof(UpdateMessageWidgetData),
+			[0x734C2E7B] = typeof(UpdateTranscribedAudioFile),
 			[0xA56C2A3E] = typeof(Updates_State),
 			[0x5D75A138] = typeof(Updates_DifferenceEmpty),
 			[0x00F49CA0] = typeof(Updates_Difference),
@@ -706,6 +715,8 @@ namespace TL
 			[0xD7E78225] = typeof(InputBotInlineMessageMediaInvoice),
 			[0xBDDCC510] = typeof(InputBotInlineMessageMediaWebPage),
 			[0xB43DF56C] = typeof(InputBotInlineMessageRichMessage),
+			[0xF597A3F0] = typeof(InputBotInlineMessageWidget),
+			[0xFE8B792B] = typeof(InputBotInlineMessageWidgetId),
 			[0x88BF9319] = typeof(InputBotInlineResult),
 			[0xA8D864A7] = typeof(InputBotInlineResultPhoto),
 			[0xFFF8FDC4] = typeof(InputBotInlineResultDocument),
@@ -718,6 +729,7 @@ namespace TL
 			[0x354A9B09] = typeof(BotInlineMessageMediaInvoice),
 			[0x809AD9A6] = typeof(BotInlineMessageMediaWebPage),
 			[0x0A617E7B] = typeof(BotInlineMessageRichMessage),
+			[0xBAA17834] = typeof(BotInlineMessageWidget),
 			[0x11965F3A] = typeof(BotInlineResult),
 			[0x17DB940B] = typeof(BotInlineMediaResult),
 			[0xE021F2F6] = typeof(Messages_BotResults),
@@ -1685,6 +1697,13 @@ namespace TL
 			[0xF3010CBA] = typeof(Wallet_CardSticker),
 			[0x8ED043B1] = typeof(Wallet_Card),
 			[0x725BB4EB] = typeof(Payments_StarGiftDepositPayload),
+			[0x454D2737] = typeof(UserWallet),
+			[0x16D8CF0B] = typeof(WidgetQueryTypeData),
+			[0x192047DC] = typeof(WidgetQueryTypeSignData),
+			[0xFF3B33B4] = typeof(WidgetQueryTypeSentTransaction),
+			[0x95B73023] = typeof(Messages_BotWidgetQueryAnswer),
+			[0xB9196E57] = typeof(Messages_WidgetPublicDataNotModified),
+			[0x04493BFF] = typeof(Messages_WidgetPublicData),
 			// from TL.Secret:
 			[0x6ABD9782] = typeof(Layer143.DecryptedMessageMediaDocument),
 			[0x020DF5D0] = typeof(Layer101.MessageEntityBlockquote),

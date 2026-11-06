@@ -5253,6 +5253,80 @@ namespace TL
 				hash = hash,
 			});
 
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.getBotWidgetQueryAnswer"/></para></summary>
+		public static Task<Messages_BotWidgetQueryAnswer> Messages_GetBotWidgetQueryAnswer(this Client client, InputPeer peer, int msg_id, WidgetQueryType query_type, byte[] data)
+			=> client.Invoke(new Messages_GetBotWidgetQueryAnswer
+			{
+				peer = peer,
+				msg_id = msg_id,
+				query_type = query_type,
+				data = data,
+			});
+
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.setBotWidgetQueryAnswer"/></para></summary>
+		public static Task<bool> Messages_SetBotWidgetQueryAnswer(this Client client, long query_id, string result = null)
+			=> client.Invoke(new Messages_SetBotWidgetQueryAnswer
+			{
+				flags = (Messages_SetBotWidgetQueryAnswer.Flags)(result != null ? 0x1 : 0),
+				query_id = query_id,
+				result = result,
+			});
+
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.editMessageWidgetData"/></para></summary>
+		public static Task<UpdatesBase> Messages_EditMessageWidgetData(this Client client, InputPeer peer, int id, string public_data = null, string chat_data = null)
+			=> client.Invoke(new Messages_EditMessageWidgetData
+			{
+				flags = (Messages_EditMessageWidgetData.Flags)((public_data != null ? 0x1 : 0) | (chat_data != null ? 0x2 : 0)),
+				peer = peer,
+				id = id,
+				public_data = public_data,
+				chat_data = chat_data,
+			});
+
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.editInlineBotMessageWidgetData"/></para></summary>
+		public static Task<bool> Messages_EditInlineBotMessageWidgetData(this Client client, InputBotInlineMessageIDBase id, string public_data = null, string chat_data = null)
+			=> client.Invoke(new Messages_EditInlineBotMessageWidgetData
+			{
+				flags = (Messages_EditInlineBotMessageWidgetData.Flags)((public_data != null ? 0x1 : 0) | (chat_data != null ? 0x2 : 0)),
+				id = id,
+				public_data = public_data,
+				chat_data = chat_data,
+			});
+
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.editWidgetData"/></para></summary>
+		public static Task<bool> Messages_EditWidgetData(this Client client, long widget_id, string public_data, int? cache_time = null)
+			=> client.Invoke(new Messages_EditWidgetData
+			{
+				flags = (Messages_EditWidgetData.Flags)(cache_time != null ? 0x1 : 0),
+				widget_id = widget_id,
+				public_data = public_data,
+				cache_time = cache_time ?? default,
+			});
+
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.getWidgetPublicData"/></para></summary>
+		public static Task<Messages_WidgetPublicDataBase> Messages_GetWidgetPublicData(this Client client, InputPeer peer, int msg_id, long hash = default)
+			=> client.Invoke(new Messages_GetWidgetPublicData
+			{
+				peer = peer,
+				msg_id = msg_id,
+				hash = hash,
+			});
+
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.transcribeAudioFile"/></para></summary>
+		public static Task<Messages_TranscribedAudio> Messages_TranscribeAudioFile(this Client client, InputFileBase file)
+			=> client.Invoke(new Messages_TranscribeAudioFile
+			{
+				file = file,
+			});
+
+		/// <summary><para>See <a href="https://corefork.telegram.org/method/messages.getTranscriptionLangs"/></para></summary>
+		public static Task<string[]> Messages_GetTranscriptionLangs(this Client client, InputPeer peer = null)
+			=> client.Invoke(new Messages_GetTranscriptionLangs
+			{
+				flags = (Messages_GetTranscriptionLangs.Flags)(peer != null ? 0x1 : 0),
+				peer = peer,
+			});
+
 		/// <summary>Returns a current state of updates.		<para>See <a href="https://corefork.telegram.org/method/updates.getState"/> [bots: ✓]</para></summary>
 		public static Task<Updates_State> Updates_GetState(this Client client)
 			=> client.Invoke(new Updates_GetState
@@ -6103,12 +6177,13 @@ namespace TL
 		/// <param name="channel">Supergroup ID</param>
 		/// <param name="enabled">Enable or disable forum functionality</param>
 		/// <param name="tabs">If true enables the tabbed forum UI, otherwise enables the list-based forum UI.</param>
-		public static Task<UpdatesBase> Channels_ToggleForum(this Client client, InputChannelBase channel, bool enabled, bool tabs)
+		public static Task<UpdatesBase> Channels_ToggleForum(this Client client, InputChannelBase channel, bool enabled, bool tabs, bool sidebar)
 			=> client.Invoke(new Channels_ToggleForum
 			{
 				channel = channel,
 				enabled = enabled,
 				tabs = tabs,
+				sidebar = sidebar,
 			});
 
 		/// <summary>Enable or disable the <a href="https://corefork.telegram.org/api/antispam">native antispam system</a>.		<para>See <a href="https://corefork.telegram.org/method/channels.toggleAntiSpam"/></para>		<para>Possible <see cref="RpcException"/> codes: 400 (<a href="https://corefork.telegram.org/method/channels.toggleAntiSpam#possible-errors">details</a>)</para></summary>
@@ -13871,6 +13946,99 @@ namespace TL.Methods
 		public int hash;
 	}
 
+	[TLDef(0x5C550579)]
+	public sealed partial class Messages_GetBotWidgetQueryAnswer : IMethod<Messages_BotWidgetQueryAnswer>
+	{
+		public InputPeer peer;
+		public int msg_id;
+		public WidgetQueryType query_type;
+		public byte[] data;
+	}
+
+	[TLDef(0xF8CDEC6A)]
+	public sealed partial class Messages_SetBotWidgetQueryAnswer : IMethod<bool>
+	{
+		public Flags flags;
+		public long query_id;
+		[IfFlag(0)] public string result;
+
+		[Flags] public enum Flags : uint
+		{
+			has_result = 0x1,
+		}
+	}
+
+	[TLDef(0xF624BC1E)]
+	public sealed partial class Messages_EditMessageWidgetData : IMethod<UpdatesBase>
+	{
+		public Flags flags;
+		public InputPeer peer;
+		public int id;
+		[IfFlag(0)] public string public_data;
+		[IfFlag(1)] public string chat_data;
+
+		[Flags] public enum Flags : uint
+		{
+			has_public_data = 0x1,
+			has_chat_data = 0x2,
+		}
+	}
+
+	[TLDef(0x6396CE2B)]
+	public sealed partial class Messages_EditInlineBotMessageWidgetData : IMethod<bool>
+	{
+		public Flags flags;
+		public InputBotInlineMessageIDBase id;
+		[IfFlag(0)] public string public_data;
+		[IfFlag(1)] public string chat_data;
+
+		[Flags] public enum Flags : uint
+		{
+			has_public_data = 0x1,
+			has_chat_data = 0x2,
+		}
+	}
+
+	[TLDef(0xEAC343C0)]
+	public sealed partial class Messages_EditWidgetData : IMethod<bool>
+	{
+		public Flags flags;
+		public long widget_id;
+		public string public_data;
+		[IfFlag(0)] public int cache_time;
+
+		[Flags] public enum Flags : uint
+		{
+			has_cache_time = 0x1,
+		}
+	}
+
+	[TLDef(0x6FC53181)]
+	public sealed partial class Messages_GetWidgetPublicData : IMethod<Messages_WidgetPublicDataBase>
+	{
+		public InputPeer peer;
+		public int msg_id;
+		public long hash;
+	}
+
+	[TLDef(0x072D2EF7)]
+	public sealed partial class Messages_TranscribeAudioFile : IMethod<Messages_TranscribedAudio>
+	{
+		public InputFileBase file;
+	}
+
+	[TLDef(0xBA6CD9AA)]
+	public sealed partial class Messages_GetTranscriptionLangs : IMethod<string[]>
+	{
+		public Flags flags;
+		[IfFlag(0)] public InputPeer peer;
+
+		[Flags] public enum Flags : uint
+		{
+			has_peer = 0x1,
+		}
+	}
+
 	[TLDef(0xEDD4882A)]
 	public sealed partial class Updates_GetState : IMethod<Updates_State> { }
 
@@ -14528,12 +14696,13 @@ namespace TL.Methods
 		public InputChannelBase channel;
 	}
 
-	[TLDef(0x3FF75734)]
+	[TLDef(0xA2952B54)]
 	public sealed partial class Channels_ToggleForum : IMethod<UpdatesBase>
 	{
 		public InputChannelBase channel;
 		public bool enabled;
 		public bool tabs;
+		public bool sidebar;
 	}
 
 	[TLDef(0x68F3E4EB)]

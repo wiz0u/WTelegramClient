@@ -557,6 +557,38 @@ namespace TL
 		/// <summary>Client seed.</summary>
 		public byte[] client_seed;
 	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/inputMediaWidget"/></para></summary>
+	[TLDef(0x44F6C04E)]
+	public sealed partial class InputMediaWidget : InputMedia
+	{
+		public Flags flags;
+		public int width;
+		public int height;
+		public string html;
+		[IfFlag(2)] public string public_data;
+		[IfFlag(3)] public string chat_data;
+
+		[Flags] public enum Flags : uint
+		{
+			allow_queries = 0x1,
+			shared_widget = 0x2,
+			has_public_data = 0x4,
+			has_chat_data = 0x8,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/inputMediaWidgetId"/></para></summary>
+	[TLDef(0x7C855CB5)]
+	public sealed partial class InputMediaWidgetId : InputMedia
+	{
+		public Flags flags;
+		public long widget_id;
+		[IfFlag(0)] public string chat_data;
+
+		[Flags] public enum Flags : uint
+		{
+			has_chat_data = 0x1,
+		}
+	}
 
 	/// <summary>Defines a new group profile photo.		<para>See <a href="https://corefork.telegram.org/type/InputChatPhoto"/></para>		<para>Derived classes: <see cref="InputChatUploadedPhoto"/>, <see cref="InputChatPhoto"/></para></summary>
 	/// <remarks>a <see langword="null"/> value means <a href="https://corefork.telegram.org/constructor/inputChatPhotoEmpty">inputChatPhotoEmpty</a></remarks>
@@ -968,6 +1000,7 @@ namespace TL
 			bot_guard = 0x100000,
 			/// <summary>Field <see cref="linked_community_id"/> has a value</summary>
 			has_linked_community_id = 0x200000,
+			bot_forum_sidebar = 0x400000,
 		}
 	}
 
@@ -1289,6 +1322,7 @@ namespace TL
 			in_news = 0x200000,
 			/// <summary>Field <see cref="pinned_msg_id"/> has a value</summary>
 			has_pinned_msg_id = 0x400000,
+			forum_sidebar = 0x800000,
 		}
 
 		/// <summary>ID of the channel, see <a href="https://corefork.telegram.org/api/peers#peer-id">here »</a> for more info and the available ID range.</summary>
@@ -2606,6 +2640,29 @@ namespace TL
 		{
 			/// <summary>Whether the live story uses <a href="https://corefork.telegram.org/api/group-calls#stream-mode">RTMP livestream mode »</a></summary>
 			rtmp_stream = 0x1,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/messageMediaWidget"/></para></summary>
+	[TLDef(0x2238F214)]
+	public sealed partial class MessageMediaWidget : MessageMedia
+	{
+		public Flags flags;
+		public int width;
+		public int height;
+		public byte[] payload;
+		[IfFlag(3)] public string public_data;
+		[IfFlag(3)] public long public_data_hash;
+		[IfFlag(4)] public string chat_data;
+		[IfFlag(5)] public long widget_id;
+
+		[Flags] public enum Flags : uint
+		{
+			is_copy = 0x1,
+			can_query = 0x2,
+			background_query = 0x4,
+			has_public_data = 0x8,
+			has_chat_data = 0x10,
+			has_widget_id = 0x20,
 		}
 	}
 
@@ -6966,6 +7023,121 @@ namespace TL
 	{
 		public long[] session_ids;
 	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/updateEditForumTopic"/></para></summary>
+	[TLDef(0x2366665C)]
+	public sealed partial class UpdateEditForumTopic : Update
+	{
+		public Flags flags;
+		public Peer peer;
+		public int topic_id;
+		[IfFlag(0)] public string title;
+		[IfFlag(1)] public long icon_emoji_id;
+		[IfFlag(2)] public bool closed;
+		[IfFlag(3)] public bool hidden;
+
+		[Flags] public enum Flags : uint
+		{
+			has_title = 0x1,
+			has_icon_emoji_id = 0x2,
+			has_closed = 0x4,
+			has_hidden = 0x8,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/updateBotWidgetQuery"/></para></summary>
+	[TLDef(0xB373FE68)]
+	public sealed partial class UpdateBotWidgetQuery : Update
+	{
+		public Flags flags;
+		public long query_id;
+		public WidgetQueryType query_type;
+		public long user_id;
+		public Peer peer;
+		public int msg_id;
+		public long chat_instance;
+		public string chat_type;
+		public byte[] data;
+		[IfFlag(0)] public long widget_id;
+		[IfFlag(1)] public Wallet_Card wallet_card;
+
+		[Flags] public enum Flags : uint
+		{
+			has_widget_id = 0x1,
+			has_wallet_card = 0x2,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/updateInlineBotWidgetQuery"/></para></summary>
+	[TLDef(0xA5F07E08)]
+	public sealed partial class UpdateInlineBotWidgetQuery : Update
+	{
+		public Flags flags;
+		public long query_id;
+		public WidgetQueryType query_type;
+		public long user_id;
+		public InputBotInlineMessageIDBase inline_message_id;
+		public long chat_instance;
+		public string chat_type;
+		public byte[] data;
+		[IfFlag(0)] public long widget_id;
+		[IfFlag(1)] public Wallet_Card wallet_card;
+
+		[Flags] public enum Flags : uint
+		{
+			has_widget_id = 0x1,
+			has_wallet_card = 0x2,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/updateBotWidgetCopyQuery"/></para></summary>
+	[TLDef(0xFA89BEF7)]
+	public sealed partial class UpdateBotWidgetCopyQuery : Update
+	{
+		public Flags flags;
+		public long query_id;
+		public WidgetQueryType query_type;
+		public long user_id;
+		public byte[] data;
+		public long widget_id;
+		[IfFlag(1)] public Wallet_Card wallet_card;
+
+		[Flags] public enum Flags : uint
+		{
+			has_wallet_card = 0x2,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/updateMessageWidgetData"/></para></summary>
+	[TLDef(0xBBB078DD)]
+	public sealed partial class UpdateMessageWidgetData : Update
+	{
+		public Flags flags;
+		public Peer peer;
+		public int msg_id;
+		[IfFlag(0)] public string public_data;
+		[IfFlag(0)] public long public_data_hash;
+		[IfFlag(1)] public string chat_data;
+		public int pts;
+		public int pts_count;
+
+		[Flags] public enum Flags : uint
+		{
+			has_public_data = 0x1,
+			has_chat_data = 0x2,
+		}
+
+		public override (long, int, int) GetMBox() => (0, pts, pts_count);
+		public override void SetPTS(int new_pts, int new_pts_count) => (pts, pts_count) = (new_pts, new_pts_count);
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/updateTranscribedAudioFile"/></para></summary>
+	[TLDef(0x734C2E7B)]
+	public sealed partial class UpdateTranscribedAudioFile : Update
+	{
+		public Flags flags;
+		public long transcription_id;
+		public string text;
+
+		[Flags] public enum Flags : uint
+		{
+			pending = 0x1,
+		}
+	}
 
 	/// <summary>Updates state.		<para>See <a href="https://corefork.telegram.org/constructor/updates.state"/></para></summary>
 	[TLDef(0xA56C2A3E)]
@@ -10027,6 +10199,50 @@ namespace TL
 			has_reply_markup = 0x4,
 		}
 	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/inputBotInlineMessageWidget"/></para></summary>
+	[TLDef(0xF597A3F0)]
+	public sealed partial class InputBotInlineMessageWidget : InputBotInlineMessage
+	{
+		public Flags flags;
+		public int width;
+		public int height;
+		public string html;
+		[IfFlag(2)] public string public_data;
+		[IfFlag(3)] public string chat_data;
+		[IfFlag(4)] public ReplyMarkup reply_markup;
+		public string message;
+		[IfFlag(5)] public MessageEntity[] entities;
+
+		[Flags] public enum Flags : uint
+		{
+			allow_queries = 0x1,
+			shared_widget = 0x2,
+			has_public_data = 0x4,
+			has_chat_data = 0x8,
+			has_reply_markup = 0x10,
+			has_entities = 0x20,
+			invert_media = 0x40,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/inputBotInlineMessageWidgetId"/></para></summary>
+	[TLDef(0xFE8B792B)]
+	public sealed partial class InputBotInlineMessageWidgetId : InputBotInlineMessage
+	{
+		public Flags flags;
+		public long widget_id;
+		[IfFlag(0)] public string chat_data;
+		[IfFlag(1)] public ReplyMarkup reply_markup;
+		public string message;
+		[IfFlag(2)] public MessageEntity[] entities;
+
+		[Flags] public enum Flags : uint
+		{
+			has_chat_data = 0x1,
+			has_reply_markup = 0x2,
+			has_entities = 0x4,
+			invert_media = 0x8,
+		}
+	}
 
 	/// <summary>Inline bot result		<para>See <a href="https://corefork.telegram.org/type/InputBotInlineResult"/></para>		<para>Derived classes: <see cref="InputBotInlineResult"/>, <see cref="InputBotInlineResultPhoto"/>, <see cref="InputBotInlineResultDocument"/>, <see cref="InputBotInlineResultGame"/></para></summary>
 	public abstract partial class InputBotInlineResultBase : IObject
@@ -10349,6 +10565,32 @@ namespace TL
 		[Flags] public enum Flags : uint
 		{
 			has_reply_markup = 0x4,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/botInlineMessageWidget"/></para></summary>
+	[TLDef(0xBAA17834)]
+	public sealed partial class BotInlineMessageWidget : BotInlineMessage
+	{
+		public Flags flags;
+		public int width;
+		public int height;
+		public byte[] payload;
+		[IfFlag(0)] public string public_data;
+		[IfFlag(0)] public long public_data_hash;
+		[IfFlag(1)] public string chat_data;
+		[IfFlag(2)] public ReplyMarkup reply_markup;
+		[IfFlag(3)] public long widget_id;
+		public string message;
+		[IfFlag(4)] public MessageEntity[] entities;
+
+		[Flags] public enum Flags : uint
+		{
+			has_public_data = 0x1,
+			has_chat_data = 0x2,
+			has_reply_markup = 0x4,
+			has_widget_id = 0x8,
+			has_entities = 0x10,
+			invert_media = 0x20,
 		}
 	}
 
@@ -24932,5 +25174,79 @@ namespace TL
 		public string nft_address;
 		public byte[] payload;
 		public long amount;
+	}
+
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/userWallet"/></para></summary>
+	[TLDef(0x454D2737)]
+	public sealed partial class UserWallet : IObject
+	{
+		public Flags flags;
+		public string address;
+		public long balance;
+		[IfFlag(0)] public byte[] public_key;
+		[IfFlag(0)] public byte[] state_init;
+
+		[Flags] public enum Flags : uint
+		{
+			has_public_key = 0x1,
+		}
+	}
+
+	/// <summary><para>See <a href="https://corefork.telegram.org/type/WidgetQueryType"/></para></summary>
+	public abstract partial class WidgetQueryType : IObject { }
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/widgetQueryTypeData"/></para></summary>
+	[TLDef(0x16D8CF0B)]
+	public sealed partial class WidgetQueryTypeData : WidgetQueryType
+	{
+		public Flags flags;
+
+		[Flags] public enum Flags : uint
+		{
+			with_wallet = 0x1,
+		}
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/widgetQueryTypeSignData"/></para></summary>
+	[TLDef(0x192047DC)]
+	public sealed partial class WidgetQueryTypeSignData : WidgetQueryType
+	{
+		public UserWallet wallet;
+		public DataJSON sign_data;
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/widgetQueryTypeSentTransaction"/></para></summary>
+	[TLDef(0xFF3B33B4)]
+	public sealed partial class WidgetQueryTypeSentTransaction : WidgetQueryType
+	{
+		public UserWallet wallet;
+		public string msg_hash;
+	}
+
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/messages.botWidgetQueryAnswer"/></para></summary>
+	[TLDef(0x95B73023)]
+	public sealed partial class Messages_BotWidgetQueryAnswer : IObject
+	{
+		public Flags flags;
+		[IfFlag(0)] public string result;
+
+		[Flags] public enum Flags : uint
+		{
+			has_result = 0x1,
+		}
+	}
+
+	/// <summary><para>See <a href="https://corefork.telegram.org/type/messages.WidgetPublicData"/></para></summary>
+	public abstract partial class Messages_WidgetPublicDataBase : IObject { }
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/messages.widgetPublicDataNotModified"/></para></summary>
+	[TLDef(0xB9196E57)]
+	public sealed partial class Messages_WidgetPublicDataNotModified : Messages_WidgetPublicDataBase
+	{
+		public int period;
+	}
+	/// <summary><para>See <a href="https://corefork.telegram.org/constructor/messages.widgetPublicData"/></para></summary>
+	[TLDef(0x04493BFF)]
+	public sealed partial class Messages_WidgetPublicData : Messages_WidgetPublicDataBase
+	{
+		public long hash;
+		public string data;
+		public int period;
 	}
 }
