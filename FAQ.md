@@ -18,7 +18,7 @@ Read the [example about logging settings](EXAMPLES.md#logging) for how to write 
 <a name="multiple-users"></a>
 ## 2. How to handle multiple user accounts
 
-The WTelegram.session file contains the authentication keys negociated for the current user.
+The WTelegram.session file contains the authentication keys negotiated for the current user.
 
 You could switch the current user via an `Auth_Logout` followed by a `LoginUserIfNeeded` but that would require the user to sign in with a verification_code each time.
 
@@ -174,7 +174,7 @@ That object must be created with both fields `channel_id` and `access_hash` corr
 There can be several reasons why `chats.chats` doesn't contain the chat you expect:
 - You're searching for a user instead of a chat ID.  
 Private messages with a user are not called "chats". See [Terminology in ReadMe](README.md#terminology).  
-To obtain the list of users (as well as chats and channels) the logged-in user is currenly engaged in a discussion with, you should [use the API method `Messages_GetAllDialogs`](EXAMPLES.md#list-dialogs)
+To obtain the list of users (as well as chats and channels) the logged-in user is currently engaged in a discussion with, you should [use the API method `Messages_GetAllDialogs`](EXAMPLES.md#list-dialogs)
 - The currently logged-in user account has not joined this particular chat.  
 API method `Messages_GetAllChats` will only return those chat groups/channels the user is in, not all Telegram chat groups.  
 If you're looking for other Telegram groups/channels/users, try API methods [`Contacts_ResolveUsername`](EXAMPLES.md#msg-by-name) or `Contacts_Search`
@@ -327,8 +327,8 @@ So make sure your main program doesn't end immediately or dispose the client too
 For a console program, this is typical done by waiting for a key or some close event.
 
 5) Is every Telegram API call rejected? (typically with an exception message like `AUTH_RESTART`)  
-The user authentification might have failed at some point (or the user revoked the authorization).
-It is therefore necessary to go through the authentification again. This can be done by deleting the WTelegram.session file, or at runtime by calling `client.Reset()`
+The user authentication might have failed at some point (or the user revoked the authorization).
+It is therefore necessary to go through the authentication again. This can be done by deleting the WTelegram.session file, or at runtime by calling `client.Reset()`
 
 <a name="manager"></a>
 # About the UpdateManager

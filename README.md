@@ -51,7 +51,7 @@ This is because WTelegramClient saves (typically in the encrypted file **bin\WTe
 and the authentication keys that were negotiated with Telegram so that you needn't sign-in again every time.
 
 That file path is configurable (**session_pathname**), and under various circumstances *(changing user or server address, write permissions)*
-you may want to change it or simply delete the existing session file in order to restart the authentification process.
+you may want to change it or simply delete the existing session file in order to restart the authentication process.
 
 # Non-interactive configuration
 Your next step will probably be to provide a configuration to the client so that the required elements are not prompted through the Console but answered by your program.
